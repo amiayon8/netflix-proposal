@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Netflix Sans';
+  src: url('./fonts/NetflixSans-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Netflix Sans';
+  src: url('./fonts/NetflixSans-Light.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Netflix Sans';
+  src: url('./fonts/NetflixSans-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Netflix Sans';
+  src: url('./fonts/NetflixSans-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@theme {
+  --color-primary-button: #e50914;
+  --color-primary-button-hover: #ad070f;
+  --color-secondary: #141414;
+  --color-navbar-transparent: #141414b3;
+  --color-navbar-gradient: #00000000;
+  --color-background-overlay: #000000bf;
+  --color-card-color: #252525;
+  --color-button-round: #2a2a2a99;
+  --color-button-border: #ffffff80;
+  --color-green-text: #53d853;
+  --color-white-hover: #e5e5e5;
+
+  --breakpoint-xs: 480px;
+
+  --font-sans: 'Netflix Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  font-family: 'Netflix Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  background-color: #141414;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Custom Utilities for fluid typography and clean tailwind integration */
+@utility fluid-banner-title {
+  font-size: clamp(2.2rem, 4vw, 2.8rem);
+}
+
+@utility fluid-banner-synopsis {
+  font-size: clamp(0.9rem, 2vw, 1.3rem);
+}
+
+@utility fluid-modal-title {
+  font-size: clamp(2rem, 3vw, 2.3rem);
+}
+
+@utility fluid-category-title {
+  font-size: clamp(0.88rem, 2vw, 1.6rem);
+}
+
+@utility fluid-button-label {
+  font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+}
+
+@utility fluid-button-icon {
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+}
+
+@utility fluid-modal-body {
+  font-size: clamp(0.7rem, 1.5vw, 1.05rem);
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+  
+  &::-webkit-scrollbar {
+    display: none; /* Chrome, Safari and Opera */
+  }
+}

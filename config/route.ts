@@ -1,5 +1,5 @@
 export enum ROUTES {
   HOME = '/',
-  BROWSE = '/browse',
+  BROWSE = '/browser',
   LATEST = '/latest'
 }

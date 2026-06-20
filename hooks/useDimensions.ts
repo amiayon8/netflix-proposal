@@ -17,10 +17,11 @@ export default function useDimensions(): DimensionDetail {
       setDimension({ height, width });
     };
 
+    handleResize();
     window.addEventListener('resize', handleResize);
 
     return () => window.removeEventListener('resize', handleResize);
-  }, [dimension]);
+  }, []);
 
   const breakpoint: Breakpoint = getBreakpoint(dimension.width);
 

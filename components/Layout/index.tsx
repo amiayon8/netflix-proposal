@@ -1,23 +1,19 @@
+"use client";
+
 import React from 'react';
-import dynamic from 'next/dynamic';
-
-import useScrollLimit from '../../hooks/useScrollLimit';
-import styles from '../../styles/Browse.module.scss';
-
-const Footer = dynamic(import('../Footer'));
-const Navbar = dynamic(import('../Navbar'));
+import Footer from '../Footer';
+import Navbar from '../Navbar';
 
 interface Layout {
-  children: React.ReactNode;
+  children?: React.ReactNode;
+  profileImage?: string;
 }
 
-const SCROLL_LIMIT: number = 80;
 
-export default function Layout({ children }: Layout) {
-  const isScrolled: boolean = useScrollLimit(SCROLL_LIMIT);
+export default function Layout({ children, profileImage }: Layout) {
   return (
-    <div className={styles.container}>
-      <Navbar isScrolled={isScrolled} />
+    <div className='bg-black min-h-screen text-white'>
+      <Navbar profileImage={profileImage} />
       {children}
       <Footer />
     </div>

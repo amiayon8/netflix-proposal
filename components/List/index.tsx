@@ -1,12 +1,10 @@
+"use client";
+
 import { useEffect, useState } from 'react';
-import dynamic from 'next/dynamic';
+import Cards from './Cards';
+import FeatureCard from './FeatureCards';
 import axios from 'axios';
-
 import { Media } from '../../types';
-import styles from '../../styles/Cards.module.scss';
-
-const Cards = dynamic(import('./Cards'));
-const FeatureCard = dynamic(import('./FeatureCards'));
 
 interface ListProps {
   defaultCard?: boolean;
@@ -35,9 +33,9 @@ export default function List({
   }, []);
 
   return (
-    <div className={styles.listContainer}>
-      <strong className={styles.category}>{heading}</strong>
-      <div className={styles.cardRow}>
+    <div className='flex flex-col capitalize -mt-36 max-sm:mt-0'>
+      <strong className='fluid-category-title ml-6 md:ml-12 py-[0.5rem] w-fit'>{heading}</strong>
+      <div className='flex flex-row py-[3.2rem] px-6 md:px-12 lg:px-24 pb-[12.5rem] overflow-x-auto -mt-12 -ml-6 md:-ml-12 no-scrollbar max-sm:pb-[2.2rem]'>
         {media?.map((item, index) => {
           if (topList) {
             if (index < 10) {
