@@ -72,7 +72,7 @@ a {
 }
 
 @utility fluid-category-title {
-  font-size: clamp(0.88rem, 2vw, 1.6rem);
+  font-size: clamp(1.2rem, 3.5vw, 1.6rem);
 }
 
 @utility fluid-button-label {

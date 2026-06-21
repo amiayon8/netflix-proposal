@@ -24,7 +24,18 @@ export default function Home(): React.ReactElement {
     const startIntro = async () => {
       try {
         videoRef.current?.play().then(() => {
-          audioRef.current?.play().catch(() => { });
+          audioRef.current?.play().catch((err) => {
+            console.log("Audio autoplay blocked, waiting for user interaction:", err);
+            const playAudioOnInteraction = () => {
+              if (audioRef.current && audioRef.current.paused) {
+                audioRef.current.play().catch(() => {});
+              }
+              window.removeEventListener("click", playAudioOnInteraction);
+              window.removeEventListener("touchstart", playAudioOnInteraction);
+            };
+            window.addEventListener("click", playAudioOnInteraction);
+            window.addEventListener("touchstart", playAudioOnInteraction);
+          });
         });
       } catch (err) {
         console.error("Autoplay blocked:", err);
@@ -80,7 +91,7 @@ export default function Home(): React.ReactElement {
 
             <div className="md:flex md:flex-row justify-center gap-6 md:gap-8 grid grid-cols-2 w-fit max-w-full">
               {PROFILES.map(p => (
-                <Link href={`/browser/${p.id}`}
+                <Link key={p.id} href={`/browser/${p.id}`}
                   className="group flex flex-col items-center cursor-pointer"
                 >
                   <div className="relative border-2 border-transparent group-hover:border-red-700 rounded-md w-24 sm:w-32 md:w-40 h-24 sm:h-32 md:h-40 overflow-hidden transition-all">

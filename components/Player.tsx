@@ -134,7 +134,7 @@ export default function Player() {
 
       {/* Controls Overlay */}
       <div 
-        className={`absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/70 z-10 flex flex-col justify-between p-8 transition-opacity duration-300 ease-in-out ${
+        className={`absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/70 z-10 flex flex-col justify-between p-4 sm:p-8 transition-opacity duration-300 ease-in-out ${
           showControls ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
       >
@@ -184,7 +184,7 @@ export default function Player() {
           {/* Controls Icons Row */}
           <div className="flex items-center justify-between w-full text-white">
             {/* Left Controls */}
-            <div className="flex items-center gap-6">
+            <div className="flex items-center gap-3 sm:gap-6">
               {/* Play / Pause */}
               <button onClick={togglePlay} className="hover:opacity-80 transition-opacity focus:outline-none" aria-label={isPlaying ? "Pause" : "Play"}>
                 {isPlaying ? (
@@ -230,15 +230,15 @@ export default function Player() {
               </button>
 
               {/* Title Text */}
-              <span className="text-[15px] font-semibold tracking-wide ml-2 truncate max-w-[200px] sm:max-w-sm select-none text-neutral-200">
+              <span className="text-[15px] font-semibold tracking-wide ml-2 truncate max-w-[70px] xs:max-w-[120px] sm:max-w-[200px] md:max-w-sm select-none text-neutral-200">
                 {titleText}
               </span>
             </div>
 
             {/* Right Controls */}
-            <div className="flex items-center gap-6">
+            <div className="flex items-center gap-3 sm:gap-6">
               {/* Help */}
-              <button className="hover:opacity-80 transition-opacity focus:outline-none" aria-label="Help">
+              <button className="hidden sm:block hover:opacity-80 transition-opacity focus:outline-none" aria-label="Help">
                 <svg className="w-6 h-6 fill-none stroke-current" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
                   <circle cx="12" cy="12" r="10" />
                   <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
@@ -247,14 +247,14 @@ export default function Player() {
               </button>
 
               {/* Next Episode */}
-              <button className="hover:opacity-80 transition-opacity focus:outline-none" aria-label="Next Episode">
+              <button className="hidden sm:block hover:opacity-80 transition-opacity focus:outline-none" aria-label="Next Episode">
                 <svg className="w-6 h-6 fill-current" viewBox="0 0 24 24">
                   <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
                 </svg>
               </button>
 
               {/* Episodes/Layers */}
-              <button className="hover:opacity-80 transition-opacity focus:outline-none" aria-label="Episodes">
+              <button className="hidden sm:block hover:opacity-80 transition-opacity focus:outline-none" aria-label="Episodes">
                 <svg className="w-6 h-6 fill-none stroke-current" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
                   <rect x="3" y="3" width="12" height="12" rx="1.5" />
                   <path d="M7 17h10a1.5 1.5 0 0 0 1.5-1.5V7" />

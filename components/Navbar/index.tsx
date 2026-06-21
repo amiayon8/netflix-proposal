@@ -51,6 +51,7 @@ export default function Navbar({ profileImage }: NavbarProps): React.ReactElemen
   const [isOpaque, setIsOpaque] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
   const { isMobile } = useDimensions();
+  const notificationRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -65,6 +66,33 @@ export default function Navbar({ profileImage }: NavbarProps): React.ReactElemen
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (notificationRef.current && !notificationRef.current.contains(event.target as Node)) {
+        setShowNotifications(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const handleMouseOver = () => {
+    if (!isMobile) {
+      setShowNotifications(true);
+    }
+  };
+
+  const handleMouseLeave = () => {
+    if (!isMobile) {
+      setShowNotifications(false);
+    }
+  };
+
+  const handleNotificationClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setShowNotifications(prev => !prev);
+  };
 
   const navBackground = isOpaque
     ? "bg-secondary transition-all duration-300 ease-out flex flex-row justify-between items-center z-[100] sticky p-[0.8rem] top-0 max-sm:px-0 max-sm:py-[0.6rem]"
@@ -89,42 +117,42 @@ export default function Navbar({ profileImage }: NavbarProps): React.ReactElemen
         <Suspense fallback={<div className="w-6 h-6" />}>
           <SearchBar profileImage={profileImage} />
         </Suspense>
-        {!isMobile && (
-          <div 
-            className="relative"
-            onMouseOver={() => setShowNotifications(true)}
-            onMouseLeave={() => setShowNotifications(false)}
-          >
-            <div className="relative py-2">
-              <Notifications className="mx-[0.7rem] max-sm:mx-[0.3rem] text-[1.4rem] transition-all hover:-translate-y-[1px] duration-[250ms] ease-in-out cursor-pointer" />
-              <span className="absolute top-1.5 right-2.5 w-2 h-2 bg-red-600 rounded-full border border-black animate-pulse" />
-            </div>
-            
-            {showNotifications && (
-              <div className="absolute right-0 top-10 w-80 bg-black/95 border border-neutral-800 rounded-md p-3 shadow-2xl z-[1000] flex flex-col gap-2 max-sm:w-72">
-                <div className="text-xs font-semibold text-neutral-400 border-b border-neutral-800 pb-1.5 px-1 flex justify-between items-center">
-                  <span>Notifications</span>
-                  <span className="text-[10px] text-red-500 font-normal">2 New</span>
-                </div>
-                <div className="flex flex-col gap-1 max-h-80 overflow-y-auto no-scrollbar">
-                  {NOTIFICATIONS.map((n) => (
-                    <div key={n.id} className="flex gap-3 items-start p-2 hover:bg-neutral-800/60 rounded transition-colors relative group cursor-default">
-                      <img src={n.image} alt={n.title} className="w-10 h-14 rounded object-cover border border-neutral-800 shrink-0" />
-                      <div className="flex flex-col gap-0.5 grow">
-                        <span className="text-[11px] font-bold text-gray-100 group-hover:text-red-500 transition-colors">{n.title}</span>
-                        <span className="text-[11px] font-normal text-neutral-300 leading-tight">{n.message}</span>
-                        <span className="text-[10px] text-neutral-500 mt-0.5">{n.time}</span>
-                      </div>
-                      {n.unread && (
-                        <span className="absolute top-3 right-3 w-1.5 h-1.5 bg-red-600 rounded-full" />
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
+        <div 
+          ref={notificationRef}
+          className="relative"
+          onMouseOver={handleMouseOver}
+          onMouseLeave={handleMouseLeave}
+          onClick={handleNotificationClick}
+        >
+          <div className="relative py-2">
+            <Notifications className="mx-[0.7rem] max-sm:mx-[0.3rem] text-[1.4rem] transition-all hover:-translate-y-[1px] duration-[250ms] ease-in-out cursor-pointer" />
+            <span className="absolute top-1.5 right-2.5 w-2 h-2 bg-red-600 rounded-full border border-black animate-pulse" />
           </div>
-        )}
+          
+          {showNotifications && (
+            <div className="absolute right-0 top-10 w-80 bg-black/95 border border-neutral-800 rounded-md p-3 shadow-2xl z-[1000] flex flex-col gap-2 max-sm:w-72">
+              <div className="text-xs font-semibold text-neutral-400 border-b border-neutral-800 pb-1.5 px-1 flex justify-between items-center">
+                <span>Notifications</span>
+                <span className="text-[10px] text-red-500 font-normal">2 New</span>
+              </div>
+              <div className="flex flex-col gap-1 max-h-80 overflow-y-auto no-scrollbar">
+                {NOTIFICATIONS.map((n) => (
+                  <div key={n.id} className="flex gap-3 items-start p-2 hover:bg-neutral-800/60 rounded transition-colors relative group cursor-default">
+                    <img src={n.image} alt={n.title} className="w-10 h-14 rounded object-cover border border-neutral-800 shrink-0" />
+                    <div className="flex flex-col gap-0.5 grow">
+                      <span className="text-[11px] font-bold text-gray-100 group-hover:text-red-500 transition-colors">{n.title}</span>
+                      <span className="text-[11px] font-normal text-neutral-300 leading-tight">{n.message}</span>
+                      <span className="text-[10px] text-neutral-500 mt-0.5">{n.time}</span>
+                    </div>
+                    {n.unread && (
+                      <span className="absolute top-3 right-3 w-1.5 h-1.5 bg-red-600 rounded-full" />
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
         <Profile profileImage={profileImage} />
       </div>
     </motion.div>
